@@ -4,6 +4,8 @@
 
 ### 1. A very big book.
 
+![A huge annual report with one small fact hidden in it](docs/panel-1-book.svg)
+
 Every year, big companies have to publish a long report about how they are
 doing. For Apple it runs to hundreds of pages. It says what they sell, how much
 money they made, how many people work there, and what could go wrong. Everything
@@ -11,11 +13,15 @@ is in there. But nobody wants to read all of it just to find one number.
 
 ### 2. Meet the librarian.
 
+![A friendly librarian robot who only answers from one book](docs/panel-2-librarian.svg)
+
 The librarian's job is to answer questions about the book, and only about the
 book. Ask "how many people work at Apple?" and the librarian finds the right
 page and tells you. Here is how.
 
 ### 3. First, the book gets cut into cards.
+
+![The book is cut into 271 small index cards](docs/panel-3-cards.svg)
 
 The librarian cuts the report into 271 small index cards, one short passage each.
 Every card is labelled with the company, the year, and which part of the report
@@ -23,6 +29,8 @@ it came from. Nobody can search a whole book at once, but they can search a
 stack of cards.
 
 ### 4. Two searchers look through the cards.
+
+![Two searchers look through the cards: one for meaning, one for exact words](docs/panel-4-searchers.svg)
 
 One searcher understands meaning. Ask about "what Apple makes" and they find
 cards about iPhones and Macs, even though your words never appear. The other
@@ -32,11 +40,15 @@ spot, so the librarian sends both and pools what they bring back.
 
 ### 5. A strict editor picks the best ten.
 
+![An editor keeps only the best ten cards](docs/panel-5-editor.svg)
+
 The pile from the two searchers is messy. An editor reads every card next to the
 question and keeps only the ten most useful ones. This matters because the
 writer in the next step only ever sees these ten.
 
 ### 6. The writer answers, and only from the cards.
+
+![The writer answers only from the cards, or says it does not know](docs/panel-6-writer.svg)
 
 The writer is Claude, an AI. It gets the ten cards and one firm rule: use
 nothing that is not written on them. If the answer is not on the cards, the
@@ -46,6 +58,8 @@ something up.
 
 ### 7. Chapter summaries for big questions.
 
+![Cards sorted into three topic piles, each with a summary card](docs/panel-7-summaries.svg)
+
 Some questions are broad, like "what are the main risks?" The answer is spread
 over many cards. So the librarian sorts the cards into piles by topic and writes
 a short summary card for each pile. For this report there turned out to be three
@@ -53,6 +67,8 @@ topics. A card can sit in two piles if it covers two topics. The summaries go
 back into the stack next to the originals.
 
 ### 8. A helper who can use a calculator.
+
+![A helper looks up two numbers and divides them with a calculator](docs/panel-8-calculator.svg)
 
 Some questions need more than one lookup. "What share of Apple's revenue went to
 research?" needs two numbers and some division. So there is a second helper who
@@ -62,11 +78,15 @@ doing anything else.
 
 ### 9. A front desk for other programs.
 
+![Other programs ask questions through an MCP server front desk](docs/panel-9-desk.svg)
+
 Other software can walk up to the librarian's desk and ask questions too. That
 desk is called an MCP server, and it means an AI app can use the librarian
 without knowing anything about how the cards work.
 
 ### 10. The librarian sits an exam.
+
+![The librarian scores 20/20 and the calculator helper 5/5](docs/panel-10-exam.svg)
 
 How do we know any of this works? There is a 20-question exam. Half the
 questions are written the way real people type ("apple revenue"). Half are
@@ -76,6 +96,8 @@ meaning, not exact wording. The librarian scores 20 out of 20. The calculator
 helper scores 5 out of 5 on questions that need several steps.
 
 ### 11. Each helper earned its seat.
+
+![Score rising from 17 to 24 out of 24 as each stage was added](docs/panel-11-stages.svg)
 
 The exam was run again every time something was added. On an earlier, slightly
 bigger version of the exam, the meaning searcher alone got 17 of 24. Adding the
