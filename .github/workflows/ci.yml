@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Lockfile is up to date
+        run: uv lock --check
+
+      - name: Lint
+        run: uvx ruff check .
+
+      - name: Dependency vulnerability audit
+        # Ignored: no patched release exists yet for chromadb / orjson. Re-check
+        # periodically and delete these once fixed versions ship.
+        run: |
+          uv export --no-hashes --no-emit-project -q > requirements-audit.txt
+          uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip \
+            --ignore-vuln PYSEC-2026-311 \
+            --ignore-vuln PYSEC-2026-3813 \
+            --ignore-vuln PYSEC-2026-3814 \
+            --ignore-vuln PYSEC-2026-3815 \
+            --ignore-vuln PYSEC-2026-4403 \
+            --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4406
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Compile
+        run: uv run python -m compileall -q src server.py
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      - name: Import smoke test
+        run: uv run python -c "import sec_rag.core, sec_rag.retrieve, sec_rag.generate, sec_rag.evaluate, sec_rag.raptor"
