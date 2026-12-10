@@ -1,4 +1,4 @@
-from sec_rag.retrieve import retrieve, rerank
+from sec_rag.retrieve import rerank, retrieve
 
 rules = """You are a financial analyst assistant answering questions about SEC filings. You may ONLY use information that physically appears in the <excerpts> provided in the user message. You have no other knowledge.
 

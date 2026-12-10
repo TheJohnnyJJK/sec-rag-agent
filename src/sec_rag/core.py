@@ -19,11 +19,10 @@ from anthropic import Anthropic
 from dotenv import find_dotenv, load_dotenv
 from edgar import Company, set_identity
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from sentence_transformers import CrossEncoder
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from sec_rag.embed import build_bm25_index
-from sec_rag.generate import answer_question, rules, agent_rules
+from sec_rag.generate import agent_rules, answer_question, rules
 from sec_rag.ingest import process_filing
 from sec_rag.raptor import build_raptor_summaries
 
@@ -71,13 +70,33 @@ _ARITH_OPS = {
 }
 
 
+_MAX_EXPRESSION_LEN = 200
+_MAX_EXPONENT = 1000
+_MAX_POW_BITS = 10_000
+
+
+def _check_pow(base, exponent, expression: str) -> None:
+    """Refuse powers whose result would be enormous (e.g. 9**9**9) before computing them."""
+    if abs(exponent) > _MAX_EXPONENT:
+        raise ValueError(f"exponent too large: {expression!r}")
+    if isinstance(base, int) and isinstance(exponent, int):
+        if base.bit_length() * abs(exponent) > _MAX_POW_BITS:
+            raise ValueError(f"result too large: {expression!r}")
+
+
 def safe_arithmetic(expression: str):
     """Evaluate a plain arithmetic expression. Raises ValueError on anything else."""
+    if len(expression) > _MAX_EXPRESSION_LEN:
+        raise ValueError("expression too long")
+
     def _eval(node):
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
             return node.value
         if isinstance(node, ast.BinOp) and type(node.op) in _ARITH_OPS:
-            return _ARITH_OPS[type(node.op)](_eval(node.left), _eval(node.right))
+            left, right = _eval(node.left), _eval(node.right)
+            if isinstance(node.op, ast.Pow):
+                _check_pow(left, right, expression)
+            return _ARITH_OPS[type(node.op)](left, right)
         if isinstance(node, ast.UnaryOp) and type(node.op) in _ARITH_OPS:
             return _ARITH_OPS[type(node.op)](_eval(node.operand))
         raise ValueError(f"unsupported expression: {expression!r}")
